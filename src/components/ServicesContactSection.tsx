@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import {
+  AlertCircle,
   ArrowRight,
   ArrowUpRight,
   Check,
@@ -11,6 +12,7 @@ import {
   Video,
 } from 'lucide-react';
 import { SHOW_BREAKDOWNS } from '../config/features';
+import { FORMSUBMIT_ENDPOINT } from '../config/contact';
 
 const SERVICE_OPTIONS = [
   'Análisis remoto (partido completo / córner corto)',
@@ -75,6 +77,8 @@ export const ServicesContactSection: React.FC = () => {
   const [servicio, setServicio] = useState<ServiceOption>(SERVICE_OPTIONS[0]);
   const [contacto, setContacto] = useState('');
   const [mensaje, setMensaje] = useState('');
+  const [honey, setHoney] = useState('');
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -101,27 +105,48 @@ export const ServicesContactSection: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setErrorMsg(null);
+
+    if (honey.trim() !== '') {
+      return;
+    }
+
     setSubmitting(true);
 
     try {
-      const formData = new URLSearchParams();
-      formData.append('form-name', 'contacto-corte-tactico');
-      formData.append('nombre', nombre);
-      formData.append('equipo', equipo);
-      formData.append('servicio', servicio);
-      formData.append('contacto', contacto);
-      formData.append('mensaje', mensaje);
-
-      await fetch('/', {
+      const response = await fetch(FORMSUBMIT_ENDPOINT, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: formData.toString(),
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          nombre,
+          equipo: equipo.trim() || 'No especificado',
+          servicio,
+          contacto,
+          mensaje,
+          _subject: `Nueva consulta @corte.tactico · ${servicio}`,
+          _template: 'table',
+          _captcha: 'false',
+          _honey: honey,
+        }),
       });
+
+      const data = await response.json().catch(() => null);
+      const isOk = response.ok && (data?.success === true || data?.success === 'true');
+
+      if (!isOk) {
+        throw new Error('No se pudo procesar el envío.');
+      }
+
+      setSubmitted(true);
     } catch {
-      // Static preview or non-Netlify host: still show confirmation with instant copy-to-DM fallback
+      setErrorMsg(
+        'No se pudo enviar la consulta en este momento. Podés reintentar o copiar el resumen y mandarlo por MD a @corte.tactico.',
+      );
     } finally {
       setSubmitting(false);
-      setSubmitted(true);
     }
   };
 
@@ -281,14 +306,15 @@ export const ServicesContactSection: React.FC = () => {
                   <div className="py-4 space-y-4">
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#22C55E]/12 border border-[#22C55E]/35 font-mono text-xs font-bold text-[#15803D] dark:text-[#4ADE80]">
                       <Check className="w-4 h-4" />
-                      CONSULTA REGISTRADA
+                      CONSULTA ENVIADA
                     </div>
                     <h4 className="text-xl font-extrabold text-[#0A192F] dark:text-[#F8FAFC]">
                       ¡Gracias, {nombre || 'crack'}!
                     </h4>
                     <p className="text-sm text-[#0F172A]/80 dark:text-slate-300 leading-relaxed">
-                      Tu consulta sobre <strong className="dark:text-white">{servicio}</strong> quedó lista. Si querés acelerar
-                      la respuesta, también podés copiar el resumen y pegarlo directo en un mensaje a{' '}
+                      Tu consulta sobre <strong className="dark:text-white">{servicio}</strong> fue
+                      enviada por correo correctamente. Si querés acelerar la respuesta, también
+                      podés copiar el resumen y pegarlo directo en un mensaje a{' '}
                       <span className="font-mono font-semibold text-[#0A192F] dark:text-[#38BDF8]">@corte.tactico</span>.
                     </p>
 
@@ -326,13 +352,44 @@ export const ServicesContactSection: React.FC = () => {
                   </div>
                 ) : (
                   <form
-                    name="contacto-corte-tactico"
-                    method="POST"
-                    data-netlify="true"
                     onSubmit={handleSubmit}
                     className="space-y-4"
                   >
-                    <input type="hidden" name="form-name" value="contacto-corte-tactico" />
+                    {/* Anti-spam honeypot field */}
+                    <input
+                      type="text"
+                      name="_honey"
+                      value={honey}
+                      onChange={(e) => setHoney(e.target.value)}
+                      tabIndex={-1}
+                      autoComplete="off"
+                      className="hidden"
+                      aria-hidden="true"
+                    />
+
+                    {errorMsg && (
+                      <div
+                        role="alert"
+                        className="rounded-lg border border-[#EF4444]/35 bg-[#EF4444]/10 p-3.5 space-y-2.5"
+                      >
+                        <div className="flex items-start gap-2 text-xs sm:text-sm text-[#B91C1C] dark:text-[#FCA5A5]">
+                          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                          <span>{errorMsg}</span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={handleCopySummary}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#EF4444]/35 bg-white dark:bg-[#0C1A2E] text-xs font-semibold text-[#0A192F] dark:text-slate-100 hover:border-[#0A192F] dark:hover:border-[#38BDF8] transition-colors cursor-pointer"
+                        >
+                          {copied ? (
+                            <Check className="w-3.5 h-3.5 text-[#15803D] dark:text-[#4ADE80]" />
+                          ) : (
+                            <ClipboardCopy className="w-3.5 h-3.5" />
+                          )}
+                          <span>{copied ? 'Resumen copiado' : 'Copiar resumen'}</span>
+                        </button>
+                      </div>
+                    )}
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>

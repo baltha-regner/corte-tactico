@@ -56,4 +56,7 @@ Incluye [netlify.toml](netlify.toml) preconfigurado con **Node 22** y redirect S
 1. Importá el repositorio desde [app.netlify.com/start](https://app.netlify.com/start).
 2. Confirmá el build (`npm run build`, publish `dist`).
 3. Hacé clic en **Deploy site**.
-4. **Netlify Forms** detecta automáticamente el formulario de contacto `contacto-corte-tactico` declarado en `index.html`.
+
+## Formulario de contacto
+
+El formulario envía las consultas por correo mediante **FormSubmit AJAX**, configurado en `src/config/contact.ts`, por lo que funciona desde cualquier hosting estático (**GitHub Pages**, **Vercel** o **Netlify**) sin backend ni API key. En el primer envío real, FormSubmit manda un correo de activación de 1 clic a la casilla configurada.
