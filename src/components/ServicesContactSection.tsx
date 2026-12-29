@@ -12,7 +12,7 @@ import {
   Video,
 } from 'lucide-react';
 import { SHOW_BREAKDOWNS } from '../config/features';
-import { FORMSUBMIT_ENDPOINT } from '../config/contact';
+import { WEB3FORMS_ENDPOINT, WEB3FORMS_ACCESS_KEY } from '../config/contact';
 
 const SERVICE_OPTIONS = [
   'Análisis remoto (partido completo / córner corto)',
@@ -77,7 +77,7 @@ export const ServicesContactSection: React.FC = () => {
   const [servicio, setServicio] = useState<ServiceOption>(SERVICE_OPTIONS[0]);
   const [contacto, setContacto] = useState('');
   const [mensaje, setMensaje] = useState('');
-  const [honey, setHoney] = useState('');
+  const [botcheck, setBotcheck] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -107,43 +107,53 @@ export const ServicesContactSection: React.FC = () => {
     e.preventDefault();
     setErrorMsg(null);
 
-    if (honey.trim() !== '') {
+    if (botcheck) {
       return;
     }
 
     setSubmitting(true);
 
     try {
-      const response = await fetch(FORMSUBMIT_ENDPOINT, {
+      const formData = new FormData();
+      formData.append('access_key', WEB3FORMS_ACCESS_KEY);
+      formData.append('subject', `Nueva consulta @corte.tactico · ${servicio}`);
+      formData.append('from_name', '@corte.tactico (Web)');
+      formData.append('name', nombre.trim());
+      formData.append('club_o_rol', equipo.trim() || 'No especificado');
+      formData.append('motivo', servicio);
+
+      const trimmedContact = contacto.trim();
+      formData.append('contacto', trimmedContact);
+      if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedContact)) {
+        formData.append('replyto', trimmedContact);
+      }
+
+      formData.append('message', mensaje.trim());
+
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
           Accept: 'application/json',
         },
-        body: JSON.stringify({
-          nombre,
-          equipo: equipo.trim() || 'No especificado',
-          servicio,
-          contacto,
-          mensaje,
-          _subject: `Nueva consulta @corte.tactico · ${servicio}`,
-          _template: 'table',
-          _captcha: 'false',
-          _honey: honey,
-        }),
+        body: formData,
       });
 
       const data = await response.json().catch(() => null);
-      const isOk = response.ok && (data?.success === true || data?.success === 'true');
 
-      if (!isOk) {
-        throw new Error('No se pudo procesar el envío.');
+      if (!response.ok || data?.success !== true) {
+        const detail =
+          typeof data?.message === 'string' && data.message.trim() !== ''
+            ? data.message.trim()
+            : 'No se pudo procesar el envío.';
+        throw new Error(detail);
       }
 
       setSubmitted(true);
-    } catch {
+    } catch (err) {
+      const reason =
+        err instanceof Error && err.message ? ` (${err.message})` : '';
       setErrorMsg(
-        'No se pudo enviar la consulta en este momento. Podés reintentar o copiar el resumen y mandarlo por MD a @corte.tactico.',
+        `No se pudo enviar la consulta en este momento${reason}. Podés reintentar o copiar el resumen y mandarlo por MD a @corte.tactico.`,
       );
     } finally {
       setSubmitting(false);
@@ -355,14 +365,13 @@ export const ServicesContactSection: React.FC = () => {
                     onSubmit={handleSubmit}
                     className="space-y-4"
                   >
-                    {/* Anti-spam honeypot field */}
+                    {/* Anti-spam botcheck field (Web3Forms) */}
                     <input
-                      type="text"
-                      name="_honey"
-                      value={honey}
-                      onChange={(e) => setHoney(e.target.value)}
+                      type="checkbox"
+                      name="botcheck"
+                      checked={botcheck}
+                      onChange={(e) => setBotcheck(e.target.checked)}
                       tabIndex={-1}
-                      autoComplete="off"
                       className="hidden"
                       aria-hidden="true"
                     />
