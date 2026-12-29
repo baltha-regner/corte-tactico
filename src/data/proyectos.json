@@ -1,0 +1,35 @@
+[
+  {
+    "id": "cortestats",
+    "code": "PRJ-01",
+    "name": "CorteStats",
+    "subtitle": "Generador de placas estadísticas 4:5",
+    "status": "live",
+    "statusLabel": "ONLINE",
+    "description": "Aplicación web 100% client-side para convertir archivos CSV o XML exportados desde software de videoanálisis (como LongoMatch) en placas estadísticas de hockey sobre césped listas para Instagram (1080×1350px).",
+    "highlights": [
+      "3 placas tácticas: Resumen del Partido, Áreas y Córner Corto (SVG) y Ritmo por Cuartos",
+      "Carga local CSV/XML con mapeo rápido de etiquetas y partido de ejemplo",
+      "Modo claro/oscuro persistido y exportación PNG individual o masiva sin backend"
+    ],
+    "tags": ["CSV / XML LongoMatch", "PNG 1080×1350", "Claro / Oscuro", "Client-side"],
+    "liveUrl": "https://baltha-regner.github.io/CorteStats/",
+    "repoUrl": "https://github.com/baltha-regner/CorteStats"
+  },
+  {
+    "id": "cortelab",
+    "code": "PRJ-02",
+    "name": "CorteLab",
+    "subtitle": "Carpeta táctica personal asistida con IA",
+    "status": "wip",
+    "statusLabel": "EN DESARROLLO",
+    "description": "Espacio web pensado como carpeta táctica personal de hockey sobre césped para centralizar conceptos, estructuras de juego, variantes de córner corto y apuntes tácticos con asistencia de Gemini.",
+    "highlights": [
+      "Organización de conceptos, principios y variantes por fase de juego",
+      "Asistencia con Gemini para estructurar ideas y apuntes tácticos",
+      "Base moderna en React, Vite y Tailwind CSS en desarrollo activo"
+    ],
+    "tags": ["Carpeta Táctica", "React + Vite", "Tailwind", "Gemini IA"],
+    "repoUrl": "https://github.com/baltha-regner/cortelab"
+  }
+]

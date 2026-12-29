@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es-AR" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@corte.tactico | Balthazar Regner — Videoanálisis & Táctica de Hockey</title>
+    <meta
+      name="description"
+      content="Videoanálisis y contenido táctico de hockey sobre césped por Balthazar Regner (@corte.tactico). Desgloses de jugadas, córner corto, salidas, defensa y servicios de análisis para clubes y seleccionados."
+    />
+    <meta property="og:title" content="@corte.tactico — Videoanálisis & Táctica de Hockey" />
+    <meta
+      property="og:description"
+      content="Entender el juego cambia cómo jugás el partido. Desgloses tácticos de hockey sobre césped y videoanálisis aplicado."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('ct-theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = stored === 'dark' || (stored !== 'light' && prefersDark);
+          document.documentElement.classList.toggle('dark', isDark);
+          document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#F4F6F8] dark:bg-[#07111F] text-[#0A192F] dark:text-[#F1F5F9] antialiased selection:bg-[#38BDF8]/25 selection:text-[#0A192F] dark:selection:text-[#F8FAFC] transition-colors duration-200">
+    <!-- Static form mirror for Netlify Forms build-time detection -->
+    <form name="contacto-corte-tactico" netlify netlify-honeypot="bot-field" hidden>
+      <input type="text" name="nombre" />
+      <input type="text" name="equipo" />
+      <input type="text" name="servicio" />
+      <input type="text" name="contacto" />
+      <textarea name="mensaje"></textarea>
+    </form>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

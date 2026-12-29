@@ -1,0 +1,282 @@
+[
+  {
+    "id": "cc-doble-parada",
+    "code": "CT-01",
+    "title": "Doble batería en Córner Corto: cómo sacar de eje al primer salidor",
+    "category": "Córner Corto",
+    "format": "REEL",
+    "durationOrSlides": "01:18",
+    "date": "2026",
+    "diagramId": "pc-drag-flick",
+    "accent": "pass",
+    "summary": "Por qué una segunda parada a 4 metros desordena la carrera del salidor 1 y abre el palo del arquero sin forzar la arrastrada.",
+    "playerTakeaway": "Si sos servidora o servidor, el ángulo de salida de tu push define si el 1° salidor se compromete hacia la batería 1 antes de que la bocha pase por la línea del área.",
+    "commonMistake": "Mirar demasiado pronto a la batería 2: el salidor lee los hombros del servidor y recorta su diagonal antes de tiempo.",
+    "keyMetricLabel": "VENTANA DE TIRO",
+    "keyMetricValue": "+0.45s",
+    "tags": ["Arrastrada", "Batería doble", "Engaño visual"],
+    "steps": [
+      {
+        "code": "01",
+        "title": "Fijación inicial sobre B1",
+        "detail": "La batería 1 arranca el gesto de parada con palo bajo para atraer la carrera lineal del primer salidor hacia el eje central."
+      },
+      {
+        "code": "02",
+        "title": "Inyección tensa a B2",
+        "detail": "La bocha sale limpia hacia la segunda parada, obligando al salidor a frenar y cambiar de dirección en menos de dos metros."
+      },
+      {
+        "code": "03",
+        "title": "Corredor despejado al palo",
+        "detail": "Con el 1° salidor desacomodado, el tirador entra con ritmo limpio y lectura clara sobre el movimiento del arquero y el postero."
+      }
+    ],
+    "instagramUrl": "https://instagram.com/corte.tactico"
+  },
+  {
+    "id": "salida-basculacion-debil",
+    "code": "CT-02",
+    "title": "Salir de la presión alta: cuándo volver atrás para romper por lado débil",
+    "category": "Salidas",
+    "format": "REEL",
+    "durationOrSlides": "01:04",
+    "date": "2026",
+    "diagramId": "outlet-transfer",
+    "accent": "space",
+    "summary": "El error más caro al salir por derecha es insistir contra la trampa. Un pase de descarga hacia el central activa el 2v1 del lado opuesto.",
+    "playerTakeaway": "Como lateral o central, tu primer toque no siempre tiene que ser hacia adelante: girar la orientación del bloque rival te regala 20 metros limpios del otro lado.",
+    "commonMistake": "Conducir hacia el lateral bajo presión sin ángulo de descarga, quedando encerrado entre la línea y dos rivales.",
+    "keyMetricLabel": "LÍNEAS SUPERADAS",
+    "keyMetricValue": "2 LÍNEAS",
+    "tags": ["Salida 3+1", "Lado débil", "Pase tenso"],
+    "steps": [
+      {
+        "code": "01",
+        "title": "Reconocer la trampa en banda",
+        "detail": "Cuando el delantero rival corta tu pase vertical y el volante salta a tu espalda, la banda ya está cerrada."
+      },
+      {
+        "code": "02",
+        "title": "Basculación rápida en dos pases",
+        "detail": "Pase firme al central libre y cambio inmediato al lateral opuesto antes de que el bloque defensivo logre bascular."
+      },
+      {
+        "code": "03",
+        "title": "Ataque al espacio liberado",
+        "detail": "El volante del lado débil desmarca en diagonal hacia adentro para recibir perfilado y acelerar hacia 23 metros rival."
+      }
+    ],
+    "instagramUrl": "https://instagram.com/corte.tactico"
+  },
+  {
+    "id": "lectura-escaneo-23m",
+    "code": "CT-03",
+    "title": "Escanear antes de recibir: el detalle invisible que te da un segundo extra",
+    "category": "Lectura de juego",
+    "format": "CARRUSEL",
+    "durationOrSlides": "8 SLIDES",
+    "date": "2026",
+    "diagramId": "circle-entry-leads",
+    "accent": "space",
+    "summary": "Los mejores volantes no corren más rápido: deciden antes de que llegue la bocha. Cómo usar el giro de hombros y el perfil abierto en 23m.",
+    "playerTakeaway": "Hacé dos chequeos visuales sobre tu hombro mientras la bocha viaja hacia tu compañero. Si recibís de espaldas al área, llegás tarde a la ventaja.",
+    "commonMistake": "Mirar la bocha fija durante todo el trayecto del pase y recién levantar la cabeza después de frenar la pelota.",
+    "keyMetricLabel": "PERFILADO",
+    "keyMetricValue": "180° PRE-TOQUE",
+    "tags": ["Escaneo", "Recepción orientada", "Volantes"],
+    "steps": [
+      {
+        "code": "01",
+        "title": "Doble chequeo antes del pase",
+        "detail": "Identificá dónde está el marcador central rival y qué diagonal está marcando tu delantero en la boca del área."
+      },
+      {
+        "code": "02",
+        "title": "Recepción dinámica fuera del alcance",
+        "detail": "Dejá correr la bocha en tu primer contacto fuera de la zona de quite del defensor, manteniendo palo y cuerpo en línea de ataque."
+      },
+      {
+        "code": "03",
+        "title": "Pase filtrado al desmarque",
+        "detail": "Sin frenar la jugada, conectás al espacio vacío delante del delantero para entrar al área con ventaja de tiempo."
+      }
+    ],
+    "instagramUrl": "https://instagram.com/corte.tactico"
+  },
+  {
+    "id": "presion-media-cancha",
+    "code": "CT-04",
+    "title": "Presión en media cancha: cerrar el pase interior y activar la trampa lateral",
+    "category": "Defensa",
+    "format": "REEL",
+    "durationOrSlides": "01:26",
+    "date": "2026",
+    "diagramId": "press-halfcourt",
+    "accent": "press",
+    "summary": "Presionar bien no es correr detrás de la bocha. Es guiar al portador hacia la línea lateral donde la cancha funciona como un defensor más.",
+    "playerTakeaway": "El delantero que inicia la presión define todo: tu carrera en curva tiene que tapar el pase al medio y dejar 'invitado' el pase al costado.",
+    "commonMistake": "Correr recto hacia el central rival, dejando abierto el pase interior que rompe toda la estructura en un solo toque.",
+    "keyMetricLabel": "ZONA DE ROBO",
+    "keyMetricValue": "CARRIL EXT.",
+    "tags": ["Pressing", "Anticipación", "Transición"],
+    "steps": [
+      {
+        "code": "01",
+        "title": "Carrera curva del primer presionador",
+        "detail": "El delantero cierra la línea de pase hacia el volante central y orienta el cuerpo del defensor hacia la banda."
+      },
+      {
+        "code": "02",
+        "title": "Gatillo de robo en el viaje de la bocha",
+        "detail": "Apenas el rival suelta el pase lateral, el volante externo salta a la anticipación sobre el receptor sin darle tiempo a girar."
+      },
+      {
+        "code": "03",
+        "title": "Transición directa a 23m",
+        "detail": "Con la recuperación alta, el primer pase busca el espacio central desprotegido antes de que el rival se repliegue."
+      }
+    ],
+    "instagramUrl": "https://instagram.com/corte.tactico"
+  },
+  {
+    "id": "superioridad-banda-area",
+    "code": "CT-05",
+    "title": "2v1 por banda derecha y descarga atrás al punto penal",
+    "category": "Táctica",
+    "format": "REEL",
+    "durationOrSlides": "00:58",
+    "date": "2026",
+    "diagramId": "tactic-overload",
+    "accent": "pass",
+    "summary": "Cómo el desdoblamiento externo del lateral inmoviliza al último defensor y deja limpia la diagonal por línea de fondo.",
+    "playerTakeaway": "Cuando el defensor duda medio segundo entre seguir la pasada por afuera o cerrar el área, atacá la línea de fondo con palo protegido y levantá la vista al punto penal.",
+    "commonMistake": "Tirar un centro fuerte a ciegas al primer palo cuando todos los defensores están corriendo hacia su propio arco.",
+    "keyMetricLabel": "ZONA DE GOL",
+    "keyMetricValue": "PUNTO PENAL",
+    "tags": ["2v1", "Línea de fondo", "Desdoblamiento"],
+    "steps": [
+      {
+        "code": "01",
+        "title": "Pasada externa con intención real",
+        "detail": "El lateral pasa por detrás del extremo a máxima velocidad para obligar al defensor a abrir su cadera hacia afuera."
+      },
+      {
+        "code": "02",
+        "title": "Ataque interior hacia línea de fondo",
+        "detail": "El portador aprovecha esa duda para ganar el borde del área y atraer la cobertura del central."
+      },
+      {
+        "code": "03",
+        "title": "Pase atrás al jugador que llega de frente",
+        "detail": "Mientras la defensa se hunde hacia el arco, el 9 frena su carrera en el punto penal y define de primera sin marca."
+      }
+    ],
+    "instagramUrl": "https://instagram.com/corte.tactico"
+  },
+  {
+    "id": "defensa-cc-estructura",
+    "code": "CT-06",
+    "title": "Defensa de Córner Corto: ajustar 1-3 vs 2-2 según el perfil del tirador",
+    "category": "Córner Corto",
+    "format": "CARRUSEL",
+    "durationOrSlides": "9 SLIDES",
+    "date": "2026",
+    "diagramId": "pc-defense-structure",
+    "accent": "press",
+    "summary": "El videoanálisis previo al partido te dice qué defender primero: línea de arrastrada directa, segunda jugada o desvío al segundo palo.",
+    "playerTakeaway": "El primer salidor no intenta tapar todo el arco: su misión es eliminar un palo completo para que el arquero juegue con certeza sobre el lado restante.",
+    "commonMistake": "Cambiar la línea de carrera a mitad de camino y terminar tapando la visión del arquero sin bloquear el tiro.",
+    "keyMetricLabel": "COBERTURA",
+    "keyMetricValue": "1° + TRAIL",
+    "tags": ["Defensa CC", "Scouting rival", "Roles"],
+    "steps": [
+      {
+        "code": "01",
+        "title": "Lectura de scouting previo",
+        "detail": "Identificar el porcentaje de arrastradas directas vs. variantes de desvío que ejecuta el rival en el torneo."
+      },
+      {
+        "code": "02",
+        "title": "Línea fija del 1° salidor",
+        "detail": "Sprint explosivo cubriendo el palo asignado con palo bajo y cuerpo perfilado para no generar desvío accidental."
+      },
+      {
+        "code": "03",
+        "title": "Cobertura del trail runner y postero",
+        "detail": "El segundo defensor cierra la línea de pase al desvío lateral mientras el postero protege el segundo palo ante rebotes."
+      }
+    ],
+    "instagramUrl": "https://instagram.com/corte.tactico"
+  },
+  {
+    "id": "vigilancias-ofensivas",
+    "code": "CT-07",
+    "title": "Vigilancias ofensivas: cómo defender el contraataque mientras atacás",
+    "category": "Defensa",
+    "format": "CARRUSEL",
+    "durationOrSlides": "7 SLIDES",
+    "date": "2026",
+    "diagramId": "defensive-rest-defense",
+    "accent": "space",
+    "summary": "La mayoría de los goles de contraataque no se pierden cuando perdés la bocha, sino cinco segundos antes por estar mal parados detrás de la jugada.",
+    "playerTakeaway": "Si sos defensor o volante tapón y tu equipo ataca en 23m, marcá desde adentro hacia afuera y mantené siempre contacto visual con los delanteros rivales descolgados.",
+    "commonMistake": "Quedarse mirando el área rival como espectador, dejando 10 metros libres al delantero rival para recibir el primer pase tras la pérdida.",
+    "keyMetricLabel": "ESTRUCTURA",
+    "keyMetricValue": "2+1 CENTRAL",
+    "tags": ["Rest defense", "Transición defensiva", "Orden"],
+    "steps": [
+      {
+        "code": "01",
+        "title": "Triángulo de seguridad 2+1",
+        "detail": "Dos defensores referencian a los puntas rivales mientras el volante central protege el carril del medio ante rechazos."
+      },
+      {
+        "code": "02",
+        "title": "Perfil orientado para anticipar",
+        "detail": "Posicionamiento a media distancia que permite cortar un pase largo o acompañar la carrera si el rival busca la espalda."
+      },
+      {
+        "code": "03",
+        "title": "Recuperación y segunda oleada",
+        "detail": "Recuperar la bocha rápido en mitad de cancha sostiene el ataque y desgasta físicamente al bloque rival."
+      }
+    ],
+    "instagramUrl": "https://instagram.com/corte.tactico"
+  },
+  {
+    "id": "salida-pase-aereo",
+    "code": "CT-08",
+    "title": "El pase aéreo (flick) como recurso táctico contra bloques muy volcados",
+    "category": "Salidas",
+    "format": "REEL",
+    "durationOrSlides": "01:12",
+    "date": "2026",
+    "diagramId": "outlet-aerial-space",
+    "accent": "pass",
+    "summary": "No es tirar pelotazos: es detectar cuándo el rival acumula 6 jugadores en un costado y castigar el espacio libre del lado débil por arriba.",
+    "playerTakeaway": "Antes de ejecutar el aéreo, fijá la presión con dos pases cortos por el mismo lado. Si el extremo del lado opuesto abre la cancha, la recepción es limpia y con 5 metros reglamentarios.",
+    "commonMistake": "Lanzar el pase aéreo sin mirar si el receptor tiene espacio real o si el defensor ya está parado en la zona de caída.",
+    "keyMetricLabel": "GANANCIA",
+    "keyMetricValue": "+35 METROS",
+    "tags": ["Aéreo", "Cambio de orientación", "Bloque alto"],
+    "steps": [
+      {
+        "code": "01",
+        "title": "Atraer densidad rival a una banda",
+        "detail": "Circular corto por el carril derecho hasta que el rival bascule casi todo su mediocampo hacia ese sector."
+      },
+      {
+        "code": "02",
+        "title": "Desmarque aislado en el lado opuesto",
+        "detail": "El delantero del lado débil fija amplitud sobre la línea para maximizar la distancia con el último defensor."
+      },
+      {
+        "code": "03",
+        "title": "Ejecución al espacio y control inmediato",
+        "detail": "Trayectoria limpia por encima del bloque para bajar la bocha en movimiento y encarar 1v1 hacia el área."
+      }
+    ],
+    "instagramUrl": "https://instagram.com/corte.tactico"
+  }
+]

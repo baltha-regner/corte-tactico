@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-ink: #0A192F;
+  --color-graphite: #0F172A;
+  --color-paper: #F4F6F8;
+  --color-surface: #F8FAFC;
+  --color-pass: #38BDF8;
+  --color-space: #22C55E;
+  --color-press: #EF4444;
+}
+
+:root {
+  --canvas-bg: #F4F6F8;
+  --surface-bg: #F8FAFC;
+  --grid-minor: rgba(10, 25, 47, 0.045);
+  --grid-major: rgba(10, 25, 47, 0.085);
+  --pitch-grid: rgba(10, 25, 47, 0.04);
+  --dot-color: rgba(10, 25, 47, 0.14);
+
+  /* SVG Tactical Blueprint Tokens (Light) */
+  --svg-line: #0A192F;
+  --svg-attacker-fill: #0A192F;
+  --svg-attacker-stroke: #F8FAFC;
+  --svg-attacker-text: #F8FAFC;
+  --svg-defender-fill: #FEF2F2;
+  --svg-defender-text: #B91C1C;
+  --svg-label-pass: #0284C7;
+  --svg-label-space: #15803D;
+  --svg-label-press: #B91C1C;
+  --svg-callout-bg: #F8FAFC;
+}
+
+.dark {
+  --canvas-bg: #07111F;
+  --surface-bg: #0C1A2E;
+  --grid-minor: rgba(56, 189, 248, 0.055);
+  --grid-major: rgba(56, 189, 248, 0.11);
+  --pitch-grid: rgba(56, 189, 248, 0.055);
+  --dot-color: rgba(148, 163, 184, 0.2);
+
+  /* SVG Tactical Blueprint Tokens (Dark) */
+  --svg-line: #E2E8F0;
+  --svg-attacker-fill: #F8FAFC;
+  --svg-attacker-stroke: #07111F;
+  --svg-attacker-text: #07111F;
+  --svg-defender-fill: #2A1216;
+  --svg-defender-text: #FCA5A5;
+  --svg-label-pass: #38BDF8;
+  --svg-label-space: #4ADE80;
+  --svg-label-press: #F87171;
+  --svg-callout-bg: #0C1A2E;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: #0A192F;
+    background-color: var(--canvas-bg);
+  }
+
+  .dark html,
+  html.dark {
+    color: #F1F5F9;
+    background-color: var(--canvas-bg);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Subtle millimeter blueprint grid for primary canvas */
+.bg-blueprint-grid {
+  background-color: var(--canvas-bg);
+  background-image:
+    linear-gradient(to right, var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px);
+  background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
+}
+
+/* Finer grid for tactical boards and diagram frames */
+.bg-pitch-grid {
+  background-color: var(--surface-bg);
+  background-image:
+    linear-gradient(to right, var(--pitch-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--pitch-grid) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Technical dotted grid for secondary panels */
+.bg-blueprint-dots {
+  background-color: var(--surface-bg);
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+@keyframes tactical-dash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.animate-tactical-dash {
+  animation: tactical-dash 1.8s linear infinite;
+}
+
+@keyframes pulse-node {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.12;
+    transform: scale(1.45);
+  }
+}
+
+.animate-pulse-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse-node 2.4s ease-in-out infinite;
+}
+
+/* Hide scrollbars cleanly for horizontal filter chips on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
